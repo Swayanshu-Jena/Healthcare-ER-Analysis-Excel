@@ -1,4 +1,4 @@
-# Hospital Emergency Room Dashboard using Ms-Excel
+# Hospital Emergency Room Dashboard
 
 <img width="3720" height="1460" alt="Dashboard" src="https://github.com/user-attachments/assets/cb08dbba-738c-4bc5-844f-06c2938d67be" />
 
