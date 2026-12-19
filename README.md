@@ -23,15 +23,15 @@ The sourced dataset for this project:
 ## Key Requirements
 1. Project Workflow
    
-   <img width="600" height="400" alt="Project Steps" src="https://github.com/user-attachments/assets/56b765ea-52d5-430e-b128-5044a94cf306" />
+   <img width="700" height="420" alt="Project Steps" src="https://github.com/user-attachments/assets/56b765ea-52d5-430e-b128-5044a94cf306" />
 
 3. Key Charts & Visualizations
 
-   <img width="600" height="412" alt="Charts" src="https://github.com/user-attachments/assets/3958e55b-c4ff-4f89-a1b2-61b75e0170c2" />
+   <img width="700" height="420" alt="Charts" src="https://github.com/user-attachments/assets/3958e55b-c4ff-4f89-a1b2-61b75e0170c2" />
 
 4. Core Key Performance Indicators (KPIs)
 
-   <img width="600" height="700" alt="KPI's" src="https://github.com/user-attachments/assets/a03d59b4-0cde-4e5f-97b3-45cd9a9bf79c" />
+   <img width="700" height="420" alt="KPI's" src="https://github.com/user-attachments/assets/a03d59b4-0cde-4e5f-97b3-45cd9a9bf79c" />
 
 ## Findings and Conclusion
 
