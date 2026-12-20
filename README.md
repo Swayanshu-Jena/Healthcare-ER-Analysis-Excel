@@ -8,10 +8,10 @@
 ![Pivot Tables](https://img.shields.io/badge/Pivot_Tables-217346?style=for-the-badge)
 
 <p align="center">
-  <img src="Hospital%20logo.png" alt="Hospital Logo" width="400">
+  <img src="images/logo.png" alt="Hospital Logo" width="120">
 </p>
 
-> **An end-to-end Excel dashboard that turns 9,216 Emergency Room records into monthly KPIs on admissions, wait times, patient satisfaction, demographics, and department referrals.**
+> **An end-to-end Excel dashboard that turns 9,216 Emergency Room records into monthly KPIs on admissions, wait times, patient satisfaction, demographics and department referrals.**
 
 ---
 
@@ -28,22 +28,21 @@
 - [How to Open This Project](#how-to-open-this-project)
 - [Results & Conclusion](#results--conclusion)
 - [Recommendations](#recommendations)
-- [Future Work](#future-work)
 - [Author & Contact](#author--contact)
 
 ---
 
 <h2 id="overview">📖 Overview</h2>
 
-This project analyses a hospital emergency room's operational data in Excel. Power Query connects to and cleans the data, then builds a calendar table. Power Pivot holds the data model, and DAX adds the calculated columns behind 13 pivot tables. The result is an interactive dashboard with Month and Year slicers, built to monitor patient flow and find where efficiency and patient satisfaction can improve.
+This project analyses the operational data of a Hospital Emergency Room in Excel. Power Query connects and cleans the data and builds a calendar table. Power Pivot holds the data model, and DAX adds calculated columns for age group and patient attend status. 13 pivot tables feed an interactive dashboard with Month and Year slicers, built to monitor patient flow and find where efficiency and patient satisfaction can improve.
 
-The dataset covers April 2023 to October 2024. **Every figure in this README comes from the January 2024 view of the dashboard (513 patients).**
+The dataset covers April 2023 to October 2024. **Every figure in this README comes from the January 2024 view of the dashboard (513 patients), unless it says otherwise.**
 
 ---
 
 <h2 id="business-problem">🎯 Business Problem</h2>
 
-An ER manager needs a quick way to see how patients move through the department and where service slows down. This project aims to:
+Hospital managers need a clear view of how patients move through the Emergency Room and where service slows down. This dashboard helps stakeholders monitor, analyse and make better decisions about managing patients and improving services. It aims to:
 - **Track Patient Flow:** Show how many patients are admitted and not admitted, and how patient volume changes day by day.
 - **Measure Timeliness:** Report average wait time and the percentage of patients seen within the 30-minute target.
 - **Monitor Patient Satisfaction:** Report the average satisfaction score and its daily trend.
@@ -54,10 +53,9 @@ An ER manager needs a quick way to see how patients move through the department 
 
 <h2 id="dataset">🗂️ Dataset</h2>
 
-- **Source:** [Hospital ER Dataset](https://drive.google.com/file/d/1tSAlOjV-6XFjJpfE9C4u38uU4iD-tNVf/view?usp=drive_link), saved in this repo as `Hospital Emergency Room Data.csv`.
+- **Source:** [Hospital ER Dataset](https://drive.google.com/file/d/1tSAlOjV-6XFjJpfE9C4u38uU4iD-tNVf/view?usp=drive_link), saved in this repo as `data/hospital_emergency_room_data.csv`.
 - **Size:** 9,216 records, one row per patient, from April 2023 to October 2024.
-- **Fields:** patient ID, admission date, gender, age, race, department referral, admission flag, satisfaction score, and wait time.
-- **Relational Data Model:** The ER data is linked to a Power Query calendar table so that the Month and Year slicers filter every pivot table and chart.
+- **Fields:** patient ID, admission date, first and last name, gender, age, race, department referral, admission flag, satisfaction score, wait time, and a second admission flag column (12 columns in total).
 
 ---
 
@@ -79,19 +77,28 @@ An ER manager needs a quick way to see how patients move through the department 
 ```text
 Healthcare-ER-Analysis-Excel/
 │
-├── README.md                          # Project documentation and findings
-├── ER Analysis.xlsx                   # Excel workbook with the model, pivots and dashboard
-├── Hospital Emergency Room Data.csv   # Raw ER dataset
-├── Dashboard.png                      # Dashboard screenshot
-└── Hospital logo.png                  # Project logo
+├── README.md                                  # Project documentation and findings
+│
+├── data/
+│   └── hospital_emergency_room_data.csv       # Raw ER dataset
+│
+├── dashboard/
+│   └── hospital_er_dashboard.xlsx             # Excel workbook with the model, pivots and dashboard
+│
+└── images/
+    ├── dashboard.png                          # Dashboard screenshot
+    ├── logo.png                               # Project logo
+    ├── charts.png                             # Key charts and visualizations
+    ├── kpis.png                               # Core KPIs
+    └── project_steps.png                      # Project workflow
 ```
 
-**Sheets inside `ER Analysis.xlsx`:**
+**Sheets inside `hospital_er_dashboard.xlsx`:**
 
 | Sheet | Contents |
 | :--- | :--- |
-| **Pivot Report** | The pivot tables behind every KPI and chart |
-| **Dashboard** | The final interactive dashboard with slicers |
+| **Pivot Report** | The 13 pivot tables behind every KPI and chart |
+| **Dashboard** | The final interactive dashboard with Month and Year slicers |
 | **Daily trend in ER** | Daily patient count chart |
 | **Average wait time daily trend** | Daily average wait time chart |
 | **Average satisfaction score** | Daily average satisfaction score chart |
@@ -100,13 +107,18 @@ Healthcare-ER-Analysis-Excel/
 
 <h2 id="data-processing--modeling">🧹 Data Processing & Modeling</h2>
 
-* **Data Connection:** Imported the ER dataset into Excel with Power Query.
-* **Data Cleaning:** Standardised the gender field, which was entered as M, F, Male, and Female, into Male and Female.
-* **Calendar Table:** Built a 731-day calendar table in Power Query, starting on 1 January 2023, to drive the Month and Year slicers.
-* **Data Model:** Loaded the ER data and calendar table into Power Pivot and set up the relationship so slicers filter every pivot table.
-* **DAX Columns:** Added calculated columns for age group and patient attendance status (On time or Delayed against the 30-minute target), plus a distinct count of patients.
-* **Pivot Tables:** Built 13 pivot tables covering patient count, admission status, wait time, satisfaction, age group, gender, and department referrals.
+**Power Query cleaning steps:**
+* **Gender:** Standardised the gender field, which was entered as M, F, Male and Female, into Male and Female.
+* **Patient Name:** Merged first name and last name into one Patient Name column.
+* **Admission Flag:** Removed the duplicate admission flag column and relabelled the remaining one from TRUE/FALSE to Admitted and Not Admitted.
+* **Admission Date:** Split the admission date and time into separate columns and sorted the rows by date.
 * **Missing Values:** Satisfaction scores are left blank when a patient gave none, so the average only counts patients who responded.
+
+**Modeling and calculations:**
+* **Calendar Table:** Built a 731-day calendar table in Power Query, starting on 1 January 2023. The Month and Year slicers use its date fields.
+* **Data Model:** Loaded the ER data and calendar table into Power Pivot, with a distinct count of patients as the patient measure.
+* **DAX Columns:** Added calculated columns for age group (10-year bands from 0-9 to 70-79) and patient attend status (Ontime or Delay against the 30-minute target, where exactly 30 minutes counts as on time).
+* **Pivot Tables:** Built 13 pivot tables covering patient count, admission status, wait time, satisfaction, age group, gender, department referrals and attend status.
 
 ---
 
@@ -114,9 +126,9 @@ Healthcare-ER-Analysis-Excel/
 
 **Dashboard Features:**
 
-* KPI cards for Number of Patients, Average Wait Time, and Average Satisfaction Score.
+* KPI cards for Number of Patients, Average Wait Time and Average Satisfaction Score.
 * Month and Year slicers that filter the whole dashboard.
-* Daily trend charts for patient count, average wait time, and average satisfaction score.
+* Daily trend charts for patient count, average wait time and average satisfaction score.
 * Admission Status chart (Admitted vs. Not Admitted).
 * Patient Age Group chart and Gender chart.
 * Department Referral chart.
@@ -125,21 +137,19 @@ Healthcare-ER-Analysis-Excel/
 
 **Key Charts & Visualizations:**
 
-<img width="700" height="420" alt="Charts" src="https://github.com/user-attachments/assets/3958e55b-c4ff-4f89-a1b2-61b75e0170c2"/>
+<img src="images/charts.png" alt="Charts" width="700">
 
-<br>
 <br>
 
 **Core Key Performance Indicators (KPIs):**
 
-<img width="700" height="420" alt="KPI's" src="https://github.com/user-attachments/assets/a03d59b4-0cde-4e5f-97b3-45cd9a9bf79c"/>
+<img src="images/kpis.png" alt="KPIs" width="700">
 
-<br>
 <br>
 
 **Executive View:**
 
-![Hospital ER Dashboard](Dashboard.png)
+![Hospital ER Dashboard](images/dashboard.png)
 
 ---
 
@@ -155,14 +165,14 @@ These findings are for the **January 2024** view of the dashboard.
 | **Seen Within 30 Minutes** | 38.4% (197 patients) |
 | **Average Satisfaction Score** | 4.96 (from 147 patients who gave a score) |
 
-1. **Patient Volume:** The ER saw 513 patients in January 2024, between 10 and 25 per day.
+1. **Patient Volume:** The ER saw 513 patients in January 2024, between 10 and 25 a day.
 2. **Admissions:** A slight majority of patients (269) were admitted for further treatment, and 244 were not admitted.
 3. **Wait Times:** Only 38.4% of patients were seen within the 30-minute target, and 61.6% waited longer. The daily average wait ranged from 27.7 to 43.5 minutes.
-4. **Patient Satisfaction:** The average score was 4.96 on a 0-10 scale, close to the middle. Only 147 of the 513 patients (29%) gave a score, so this average covers a minority of patients.
+4. **Patient Satisfaction:** The average score was 4.96, on scores that run from 0 to 10 in the data. Only 147 of the 513 patients (29%) gave a score, so this average covers a minority of patients.
 5. **Demographics:** The age groups were fairly evenly spread, with the most patients (72) in the 0-9 bracket and the other brackets between 57 and 68. There were 272 male (53.0%) and 241 female (47.0%) patients.
 6. **Referrals:** Most patients (299, or 58.3%) needed no referral. Among the 214 who did, General Practice was the most common department (103), followed by Orthopedics (65).
 
-For comparison, across all 9,216 records (calculated from the raw CSV), the average wait time is 35.3 minutes; 50.0% of patients were admitted, and 40.7% were seen within 30 minutes.
+For comparison, across all 9,216 records (calculated from the raw CSV), the average wait time is 35.3 minutes, 50.0% of patients were admitted and 40.7% were seen within 30 minutes.
 
 ---
 
@@ -172,7 +182,7 @@ The project follows an end-to-end Excel workflow, from gathering requirements to
 
 <br>
 
-<img width="700" height="420" alt="Project Steps" src="https://github.com/user-attachments/assets/56b765ea-52d5-430e-b128-5044a94cf306" />
+<img src="images/project_steps.png" alt="Project Steps" width="700">
 
 ---
 
@@ -203,19 +213,19 @@ cd Healthcare-ER-Analysis-Excel
 
 **2. Open the workbook:**
 
-* Open `ER Analysis.xlsx` in desktop Excel with Power Pivot available. The slicers and data model need desktop Excel.
+* Open `dashboard/hospital_er_dashboard.xlsx` in desktop Excel with Power Pivot available. The slicers and data model need desktop Excel.
 * Go to the **Dashboard** sheet and use the Month and Year slicers to change the view.
 * The **Pivot Report** sheet shows the pivot tables behind each chart.
 
-**3. Use the raw data (optional):**
+**3. Note on refreshing data:**
 
-* `Hospital Emergency Room Data.csv` is the raw dataset used to build the model.
+* The data is already loaded in the workbook, so the slicers and pivots work as they are. The Power Query connection points to the CSV's original location on the author's computer, so a data refresh needs the query pointed to your copy of `data/hospital_emergency_room_data.csv`.
 
 ---
 
 <h2 id="results--conclusion">✅ Results & Conclusion</h2>
 
-This project delivers an interactive Excel dashboard that gives stakeholders a monthly view of ER patient flow, wait times, satisfaction, demographics, and referrals. In the January 2024 view, wait times stand out as the main area for improvement: 61.6% of patients waited longer than the 30-minute target.
+This project delivers an interactive Excel dashboard that gives stakeholders a monthly view of ER patient flow, wait times, satisfaction, demographics and referrals. In the January 2024 view, wait times stand out as the main area for improvement: 61.6% of patients waited longer than the 30-minute target.
 
 **Limitations:**
 - The findings cover January 2024 only, not the full 19 months in the dataset.
@@ -225,17 +235,11 @@ This project delivers an interactive Excel dashboard that gives stakeholders a m
 
 <h2 id="recommendations">💡 Recommendations</h2>
 
+Based on the January 2024 figures:
+
 * **Focus on Wait Times:** Review the busiest days first, since the daily average wait ranged from 27.7 to 43.5 minutes in January.
 * **Plan for Referral Demand:** General Practice and Orthopedics account for 168 of the 214 referrals (78.5%), so these departments need the most capacity.
 * **Collect More Satisfaction Scores:** With 71% of scores missing, a higher response rate would make the satisfaction KPI more reliable.
-
----
-
-<h2 id="future-work">🚀 Future Work</h2>
-
-* **Month-to-Month Comparison:** Add a view that compares KPIs across months, using the full April 2023 to October 2024 range.
-* **Lookup Tables:** Add reference tables, such as department details, and pull them in with XLOOKUP.
-* **Dashboard in Power BI:** Rebuild the same model in Power BI for web sharing.
 
 ---
 
@@ -249,4 +253,4 @@ This project delivers an interactive Excel dashboard that gives stakeholders a m
 
 💻 **GitHub:** [github.com/Swayanshu-Jena](https://github.com/Swayanshu-Jena)
 
-*❤️ Thank you for viewing my project! I welcome any questions, feedback, or opportunities to collaborate.*
+*❤️ Thank you for viewing my project! I welcome any questions, feedback or opportunities to collaborate.*
