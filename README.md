@@ -8,7 +8,7 @@
 ![Pivot Tables](https://img.shields.io/badge/Pivot_Tables-217346?style=for-the-badge)
 
 <p align="center">
-  <img src="images/logo.png" alt="Hospital Logo" width="120">
+  <img src="images/logo.png" alt="Hospital Logo" width="400">
 </p>
 
 > **An end-to-end Excel dashboard that turns 9,216 Emergency Room records into monthly KPIs on admissions, wait times, patient satisfaction, demographics and department referrals.**
